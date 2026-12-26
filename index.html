@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechQuiz 2027 | ITI Chandkheda</title>
+<meta name="claude:search" content="A one-page poster and student registration form for the ITI Chandkheda technical quiz. It has an event banner, rules list, time schedule table and sign-up form.">
+<style>
+:root{--bg:#eef1fb;--card:#fff;--ink:#17153b;--brand:#3a2fbf;--pop:#ffd23f;--line:#c9cdea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100e28;--card:#1b1940;--ink:#eeeefe;--line:#3b386e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#100e28;--card:#1b1940;--ink:#eeeefe;--line:#3b386e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+header{background:var(--brand);color:#fff;border-radius:16px;padding:40px 24px;border-bottom:10px solid var(--pop)}
+h1{font-size:clamp(2.6rem,11vw,5rem);line-height:1;margin:0 0 12px}
+header p{margin:4px 0}
+header a{display:inline-block;margin-top:16px;background:var(--pop);color:#17153b;padding:10px 20px;border-radius:8px;font-weight:700;text-decoration:none}
+section{margin-top:32px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{border:1px solid var(--line);padding:10px;text-align:left}
+th{background:var(--brand);color:#fff}
+form{display:grid;gap:14px;background:var(--card);padding:20px;border-radius:12px}
+label{display:grid;gap:4px;font-weight:600}
+input,select,button{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+button{background:var(--pop);color:#17153b;font-weight:700;cursor:pointer}
+@media print{section,header a{display:none}body{background:#fff}header{min-height:90vh;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#pop{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:20px}
+#pop.open{display:flex}
+#pop>div{background:var(--card);border-top:8px solid var(--pop);border-radius:14px;padding:24px;max-width:320px;width:100%;text-align:center}
+#msg{font-weight:700;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>TechQuiz 2027</h1>
+<p><strong>ITI Chandkheda</strong> presents a technical quiz</p>
+<p><strong>Friday, 15 January 2027, Seminar Hall</strong></p>
+<p>Teams of 2. Free entry.</p>
+<a href="#register">Register now</a>
+</header>
+
+<section>
+<h2>Rules</h2>
+<ul>
+<li>Each team has 2 students from the same institute.</li>
+<li>Bring your institute ID card.</li>
+<li>Mobile phones and smartwatches are not allowed during rounds.</li>
+<li>Report 15 minutes before the start.</li>
+<li>The quizmaster’s decision is final.</li>
+</ul>
+</section>
+
+<section>
+<h2>Schedule</h2>
+<div class="wrap">
+<table>
+<thead><tr><th>Time</th><th>Activity</th></tr></thead>
+<tbody>
+<tr><td>9:30 – 10:00</td><td>Check-in</td></tr>
+<tr><td>10:00 – 11:00</td><td>Round 1: Written test</td></tr>
+<tr><td>11:15 – 12:30</td><td>Round 2: Coding and logic</td></tr>
+<tr><td>12:30 – 1:30</td><td>Lunch break</td></tr>
+<tr><td>1:30 – 3:00</td><td>Final: Buzzer round</td></tr>
+<tr><td>3:15 – 4:00</td><td>Prize distribution</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="register">
+<h2>Student registration</h2>
+<form id="f">
+<label>Full name<input name="name" required></label>
+<label>Teammate’s name<input name="mate" required></label>
+<label>Institute<input name="college" required></label>
+<label>Trade<input name="trade" required></label>
+<label>Year<select name="year" required><option value="">Choose your year</option><option>First</option><option>Second</option></select></label>
+<label>Email<input type="email" name="email" required></label>
+<label>Mobile number<input type="tel" name="phone" pattern="[0-9]{10}" title="Enter 10 digits" required></label>
+<button type="button" id="go">Register</button>
+</form>
+</section>
+</main>
+<div id="pop" role="alertdialog" aria-labelledby="msg"><div><p id="msg"></p><button type="button" id="ok">OK</button></div></div>
+<script>
+// Yahan apna Google Apps Script Web app URL paste karein
+var URL_SHEET='PASTE_WEB_APP_URL_HERE';
+var f=document.getElementById('f'),go=document.getElementById('go'),msg=document.getElementById('msg'),pop=document.getElementById('pop'),ok=document.getElementById('ok');
+function show(t){msg.textContent=t;pop.classList.add('open');ok.focus();}
+ok.addEventListener('click',function(){pop.classList.remove('open');go.focus();});
+function register(){
+  if(go.disabled||!f.reportValidity())return;
+  if(URL_SHEET.indexOf('https://')!==0){show('Registration is not set up yet. Your details were not saved.');return;}
+  go.disabled=true;go.textContent='Sending…';
+  fetch(URL_SHEET,{method:'POST',body:new URLSearchParams(new FormData(f))})
+  .then(function(x){return x.text();})
+  .then(function(t){if(t!=='ok')throw 0;f.reset();show('Registration successful!');})
+  .catch(function(){show('Could not confirm your registration. Please contact the organiser.');})
+  .then(function(){go.disabled=false;go.textContent='Register';});
+}
+go.addEventListener('click',register);
+f.addEventListener('submit',function(e){e.preventDefault();register();});
+</script>
+</body>
+</html>
